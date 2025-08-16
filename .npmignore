@@ -1,0 +1,30 @@
+# Source files
+src/
+test/
+examples/
+
+# Build configuration
+build.js
+tsconfig.json
+.gitignore
+
+# Development files
+.vscode/
+.idea/
+.DS_Store
+
+# Documentation (keep README.md)
+*.md
+!README.md
+
+# Logs
+*.log
+logs/
+
+# Cache
+.npm
+.eslintcache
+
+# Coverage
+coverage/
+*.lcov

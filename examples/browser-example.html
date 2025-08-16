@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lime-lodash-demo 浏览器示例</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .example {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .result {
+            background: #e8f5e8;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        .console {
+            background: #1e1e1e;
+            color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 lime-lodash-demo 浏览器示例</h1>
+    
+    <p>这个页面演示了如何在浏览器中使用 lime-lodash-demo 工具库的 IIFE 格式。</p>
+    
+    <div class="example">
+        <h3>🧪 交互式测试</h3>
+        <p>点击下面的按钮来测试不同的功能：</p>
+        
+        <button onclick="testTypeChecking()">类型检查</button>
+        <button onclick="testArrayOperations()">数组操作</button>
+        <button onclick="testObjectOperations()">对象操作</button>
+        <button onclick="testStringOperations()">字符串操作</button>
+        <button onclick="testPerformance()">性能工具</button>
+        <button onclick="clearConsole()">清空控制台</button>
+    </div>
+    
+    <div class="console" id="console">
+        点击上面的按钮开始测试...
+    </div>
+
+    <!-- 引入我们构建的 IIFE 格式库 -->
+    <script src="../dist/index.iife.js"></script>
+    
+    <script>
+        // 控制台输出函数
+        function log(message) {
+            const console = document.getElementById('console');
+            console.textContent += message + '\n';
+            console.scrollTop = console.scrollHeight;
+        }
+        
+        function clearConsole() {
+            document.getElementById('console').textContent = '';
+        }
+        
+        // 测试类型检查
+        function testTypeChecking() {
+            log('=== 类型检查测试 ===');
+            log('LimeLodash.isArray([1,2,3]): ' + LimeLodash.isArray([1, 2, 3]));
+            log('LimeLodash.isArray("hello"): ' + LimeLodash.isArray("hello"));
+            log('LimeLodash.isObject({}): ' + LimeLodash.isObject({}));
+            log('LimeLodash.isObject([]): ' + LimeLodash.isObject([]));
+            log('LimeLodash.isEmpty([]): ' + LimeLodash.isEmpty([]));
+            log('LimeLodash.isEmpty([1]): ' + LimeLodash.isEmpty([1]));
+            log('LimeLodash.isString("hello"): ' + LimeLodash.isString("hello"));
+            log('LimeLodash.isNumber(42): ' + LimeLodash.isNumber(42));
+            log('');
+        }
+        
+        // 测试数组操作
+        function testArrayOperations() {
+            log('=== 数组操作测试 ===');
+            const arr = [1, 2, 3, 4, 5, 6];
+            log('原数组: [' + arr.join(', ') + ']');
+            log('chunk(arr, 2): ' + JSON.stringify(LimeLodash.chunk(arr, 2)));
+            log('chunk(arr, 3): ' + JSON.stringify(LimeLodash.chunk(arr, 3)));
+            
+            const nested = [1, [2, 3], [4, [5, 6]]];
+            log('嵌套数组: ' + JSON.stringify(nested));
+            log('flatten: ' + JSON.stringify(LimeLodash.flatten(nested)));
+            
+            const duplicates = [1, 2, 2, 3, 3, 3, 4];
+            log('重复数组: [' + duplicates.join(', ') + ']');
+            log('uniq: [' + LimeLodash.uniq(duplicates).join(', ') + ']');
+            
+            const people = [
+                { name: 'Alice', age: 30 },
+                { name: 'Bob', age: 25 },
+                { name: 'Charlie', age: 30 }
+            ];
+            log('按年龄分组: ' + JSON.stringify(LimeLodash.groupBy(people, p => p.age), null, 2));
+            log('');
+        }
+        
+        // 测试对象操作
+        function testObjectOperations() {
+            log('=== 对象操作测试 ===');
+            const person = { name: 'Alice', age: 30, city: 'Beijing', job: 'Engineer' };
+            log('原对象: ' + JSON.stringify(person));
+            log('pick([name, age]): ' + JSON.stringify(LimeLodash.pick(person, ['name', 'age'])));
+            log('omit([city, job]): ' + JSON.stringify(LimeLodash.omit(person, ['city', 'job'])));
+            
+            const obj1 = { a: 1, b: { x: 1, y: 2 } };
+            const obj2 = { b: { y: 3, z: 4 }, c: 3 };
+            log('merge 示例:');
+            log('obj1: ' + JSON.stringify(obj1));
+            log('obj2: ' + JSON.stringify(obj2));
+            log('merged: ' + JSON.stringify(LimeLodash.merge(obj1, obj2)));
+            log('');
+        }
+        
+        // 测试字符串操作
+        function testStringOperations() {
+            log('=== 字符串操作测试 ===');
+            const strings = ['hello world', 'hello-world', 'helloWorld', 'Hello_World'];
+            strings.forEach(str => {
+                log(`"${str}":`);
+                log(`  capitalize: "${LimeLodash.capitalize(str)}"`);
+                log(`  camelCase:  "${LimeLodash.camelCase(str)}"`);
+                log(`  kebabCase:  "${LimeLodash.kebabCase(str)}"`);
+            });
+            log('');
+        }
+        
+        // 测试性能工具
+        function testPerformance() {
+            log('=== 性能工具测试 ===');
+            
+            // 防抖测试
+            let debounceCount = 0;
+            const debouncedFn = LimeLodash.debounce(() => {
+                debounceCount++;
+                log(`防抖函数执行第 ${debounceCount} 次 (${new Date().toLocaleTimeString()})`);
+            }, 1000);
+            
+            log('连续调用防抖函数（1秒内只会执行一次）:');
+            debouncedFn();
+            debouncedFn();
+            debouncedFn();
+            log('已连续调用3次防抖函数，等待1秒后查看结果...');
+            
+            // 节流测试
+            setTimeout(() => {
+                log('\n节流测试:');
+                let throttleCount = 0;
+                const throttledFn = LimeLodash.throttle(() => {
+                    throttleCount++;
+                    log(`节流函数执行第 ${throttleCount} 次 (${new Date().toLocaleTimeString()})`);
+                }, 1000);
+                
+                log('连续调用节流函数（每秒最多执行一次）:');
+                throttledFn(); // 立即执行
+                setTimeout(() => throttledFn(), 500); // 500ms后调用，应该被忽略
+                setTimeout(() => throttledFn(), 1100); // 1.1秒后调用，应该执行
+                setTimeout(() => throttledFn(), 1200); // 1.2秒后调用，应该被忽略
+            }, 2000);
+            
+            log('');
+        }
+        
+        // 页面加载完成后的初始化
+        window.addEventListener('load', () => {
+            log('🎉 lime-lodash-demo 已加载完成！');
+            log('全局对象 LimeLodash 可用，包含以下方法:');
+            log(Object.keys(LimeLodash).join(', '));
+            log('\n点击上面的按钮开始测试不同功能...\n');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "lime-lodash-demo",
+  "version": "1.0.0",
+  "description": "一个使用 esbuild 构建的工具函数库",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "browser": "dist/index.iife.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "build:dev": "node build.js --dev",
+    "clean": "rm -rf dist",
+    "dev": "node build.js --dev --watch",
+    "test": "node test/test.js",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "utils",
+    "lodash",
+    "esbuild",
+    "typescript"
+  ],
+  "author": "lime",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/lime-lodash-demo.git"
+  }
+}
