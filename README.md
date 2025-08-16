@@ -1,4 +1,4 @@
-# lime-lodash-demo
+# @hilime/lodash-mini
 
 > 一个使用 esbuild 构建的轻量级工具函数库，支持多种模块格式
 
@@ -13,7 +13,7 @@
 ## 📦 安装
 
 ```bash
-npm install lime-lodash-demo
+npm install @hilime/lodash-mini
 ```
 
 ## 🚀 快速开始
@@ -21,25 +21,25 @@ npm install lime-lodash-demo
 ### ESM (推荐)
 
 ```javascript
-import { isArray, chunk, debounce } from 'lime-lodash-demo';
+import { isArray, chunk, debounce } from '@hilime/lodash-mini';
 
 // 或者导入所有功能
-import limeLodash from 'lime-lodash-demo';
+import limeLodash from '@hilime/lodash-mini';
 ```
 
 ### CommonJS
 
 ```javascript
-const { isArray, chunk, debounce } = require('lime-lodash-demo');
+const { isArray, chunk, debounce } = require('@hilime/lodash-mini');
 
 // 或者导入所有功能
-const limeLodash = require('lime-lodash-demo');
+const limeLodash = require('@hilime/lodash-mini');
 ```
 
 ### 浏览器 (IIFE)
 
 ```html
-<script src="path/to/lime-lodash-demo/dist/index.iife.js"></script>
+<script src="path/to/@hilime/lodash-mini/dist/index.iife.js"></script>
 <script>
   // 全局变量 LimeLodash 可用
   console.log(LimeLodash.isArray([1, 2, 3])); // true

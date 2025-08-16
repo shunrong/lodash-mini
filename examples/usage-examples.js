@@ -1,11 +1,11 @@
 /**
- * lime-lodash-demo 使用示例
+ * @hilime/lodash-mini 使用示例
  */
 
 // CommonJS 用法示例
 const limeLodash = require('../dist/index.cjs.js');
 
-console.log('🎯 lime-lodash-demo 使用示例\n');
+console.log('🎯 @hilime/lodash-mini 使用示例\n');
 
 // 1. 类型检查示例
 console.log('1️⃣ 类型检查:');

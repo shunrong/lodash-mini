@@ -1,5 +1,5 @@
 /**
- * 测试构建产物的功能
+ * 测试 @hilime/lodash-mini 构建产物的功能
  */
 
 const path = require('path');

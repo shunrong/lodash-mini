@@ -1,5 +1,5 @@
 {
-  "name": "lime-lodash-demo",
+  "name": "@hilime/lodash-mini",
   "version": "1.0.0",
   "description": "一个使用 esbuild 构建的工具函数库",
   "main": "dist/index.cjs.js",
@@ -16,6 +16,9 @@
     "dev": "node build.js --dev --watch",
     "test": "node test/test.js",
     "prepublishOnly": "npm run clean && npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "utils",
@@ -35,6 +38,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/lime-lodash-demo.git"
+    "url": "https://github.com/shunrong/lodash-mini.git"
   }
 }
